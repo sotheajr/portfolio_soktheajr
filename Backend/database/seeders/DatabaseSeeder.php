@@ -17,8 +17,11 @@ class DatabaseSeeder extends Seeder
             EducationSeeder::class,
             PartnerSeeder::class,
             SocialSeeder::class,
-            MessageSeeder::class,
             ProjectSeeder::class,
         ]);
+
+        if (! app()->environment('production')) {
+            $this->call(MessageSeeder::class);
+        }
     }
 }

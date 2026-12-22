@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 
-const SITE_URL = 'https://sotheachhum.com';
+const SITE_URL = import.meta.env.VITE_SITE_URL || window.location.origin;
 const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`;
 const THEME_COLOR = '#0a0a1a';
 

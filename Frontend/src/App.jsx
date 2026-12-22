@@ -36,7 +36,7 @@ import AdminAchievements from './pages/admin/AdminAchievements';
 import ProtectedRoute from './components/ProtectedRoute';
 import Seo from './components/Seo';
 
-const SITE_URL = 'https://sotheajrportfolio.com';
+const SITE_URL = import.meta.env.VITE_SITE_URL || window.location.origin;
 
 const HomePage = ({ onOpenAuth, onOpenSecurity, onOpenProfile }) => (
   <>

@@ -8,7 +8,8 @@ export const getImageUrl = (path) => {
   if (!path) return null;
   if (path.startsWith('http://') || path.startsWith('https://')) return path;
 
-  const baseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
+  const baseUrl = import.meta.env.VITE_API_BASE_URL ||
+    (import.meta.env.DEV ? 'http://localhost:8000' : '');
   // Remove leading slashes or redundant storage/ prefixes if present
   const cleanPath = path.replace(/^\/?(storage\/|public\/)?/, '');
   return `${baseUrl}/storage/${cleanPath}`;
@@ -33,7 +34,8 @@ export const getAchievementThumbnail = (item) => {
   const filename = imageValue.split('/').pop().split('\\').pop();
 
   // Construct the full URL using Laravel's public storage link
-  const baseUrl = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000';
+  const baseUrl = import.meta.env.VITE_API_BASE_URL ||
+    (import.meta.env.DEV ? 'http://127.0.0.1:8000' : '');
   return `${baseUrl}/storage/achievements/${filename}`;
 };
 

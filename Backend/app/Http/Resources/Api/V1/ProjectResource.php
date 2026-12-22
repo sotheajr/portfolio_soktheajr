@@ -15,7 +15,9 @@ class ProjectResource extends JsonResource
             'title' => $this->title,
             'slug' => $this->slug,
             'description' => $this->description,
-            'thumbnail' => $this->thumbnail ? Storage::url($this->thumbnail) : null,
+            'thumbnail' => $this->thumbnail
+                ? (preg_match('~^https?://~i', $this->thumbnail) ? $this->thumbnail : Storage::url($this->thumbnail))
+                : null,
             'demo_link' => $this->demo_link,
             'github_link' => $this->github_link,
             'file_path' => $this->file_path,

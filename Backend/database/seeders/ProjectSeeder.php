@@ -176,8 +176,16 @@ class ProjectSeeder extends Seeder
             $project->update(['slug' => Str::slug($projectData['title']['en'])]);
         }
 
+        // Demo download activity belongs only in local development.
+        if (app()->environment('production')) {
+            return;
+        }
+
         // Create project downloads for each project
         $users = User::where('role', 'visitor')->get();
+        if ($users->isEmpty()) {
+            return;
+        }
         $allProjects = Project::all();
 
         $allProjects->each(function ($project) use ($users) {

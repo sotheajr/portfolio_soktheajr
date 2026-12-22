@@ -10,19 +10,25 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        // Create admin user
-        User::factory()->create([
-            'name' => 'SOKTHEA CHHUM',
-            'email' => 'sotheachhum2@gmail.com',
-            'password' => Hash::make('password123'),
-            'role' => 'admin',
-            'avatar' => null,
-            'avatars' => null,
-        ]);
+        $adminPassword = config('portfolio.admin_password');
 
-        // Create visitor users
-        User::factory(10)->create([
-            'role' => 'visitor',
-        ]);
+        if (filled($adminPassword)) {
+            User::firstOrCreate(
+                ['email' => config('portfolio.admin_email')],
+                [
+                    'name' => 'SOKTHEA CHHUM',
+                    'password' => Hash::make($adminPassword),
+                    'role' => 'admin',
+                    'avatar' => null,
+                    'avatars' => null,
+                ]
+            );
+        } else {
+            $this->command?->warn('Admin account skipped: set PORTFOLIO_ADMIN_PASSWORD in the server environment.');
+        }
+
+        if (! app()->environment('production')) {
+            User::factory(10)->create(['role' => 'visitor']);
+        }
     }
 }

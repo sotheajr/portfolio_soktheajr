@@ -14,11 +14,20 @@ class AchievementResource extends JsonResource
             'id' => $this->id,
             'title' => $this->title,
             'description' => $this->description,
-            'thumbnail' => $this->thumbnail ? Storage::url($this->thumbnail) : null,
-            'company_logo' => $this->company_logo ? Storage::url($this->company_logo) : null,
-            'school_logo' => $this->school_logo ? Storage::url($this->school_logo) : null,
+            'thumbnail' => $this->imageUrl($this->thumbnail),
+            'company_logo' => $this->imageUrl($this->company_logo),
+            'school_logo' => $this->imageUrl($this->school_logo),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];
+    }
+
+    private function imageUrl(?string $path): ?string
+    {
+        if (! $path) {
+            return null;
+        }
+
+        return preg_match('~^https?://~i', $path) ? $path : Storage::url($path);
     }
 }
