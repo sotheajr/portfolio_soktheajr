@@ -132,6 +132,21 @@ php artisan portfolio:create-admin sotheachhum2@gmail.com
 4. ពិនិត្យរូបភាព និង uploaded files តាម `/storage/...`។
 5. ពិនិត្យថា `.env` មិនអាចទាញយកតាម URL បាន។ កុំដាក់ ZIP backup ក្នុង `public_html`។
 
+## ដាក់ domain ថ្មីលើ Portfolio បច្ចុប្បន្ន
+
+ឧទាហរណ៍៖ អ្នកទិញ `example.com` ហើយចង់ឱ្យ Portfolio ដែលឥឡូវនៅ `sotheajr.portfolio.ictcenter.blog` បើកលើ `example.com`។ **កុំបង្កើត website ថ្មី** សម្រាប់ករណីនេះ ព្រោះ code និង SQLite database មានរួចនៅក្នុង PHP/HTML website បច្ចុប្បន្ន។ Domain ដែលទិញរួចមិនអាចប្តូរឈ្មោះវាផ្ទាល់បានទេ; ត្រូវភ្ជាប់ domain ថ្មីទៅ website។
+
+1. ត្រូវមានសិទ្ធិគ្រប់គ្រង `example.com` ជាមុន។ បើទិញពី Hostinger ក្នុង account នេះ អ្នកអាចជ្រើសវាក្នុងជំហានភ្ជាប់។ បើទិញពីក្រុមហ៊ុនផ្សេង ត្រៀមសិទ្ធិកែ DNS នៅក្រុមហ៊ុននោះ។
+2. Backup `database/database.sqlite`, `storage/app/public` និង `.env` របស់ site បច្ចុប្បន្ននៅកន្លែងសុវត្ថិភាព។ កុំដាក់ backup ដែលមាន secret ក្នុង GitHub ឬ `public_html`។
+3. ចូល Hostinger hPanel → **Websites** → រក **sotheajr.portfolio.ictcenter.blog** (PHP/HTML) → ចុច **⋯** លើ card នោះ → **Change domain**។ បើផ្ទាំងព្រមានអំពី database ឬ backup បង្ហាញ សូមអានវា មុនចុចបន្ត។
+4. វាយ **ឈ្មោះ domain ថ្មីទាំងមូល** (ឧទាហរណ៍ `example.com`) ជ្រើសលទ្ធផលដែលត្រឹមត្រូវ ហើយបញ្ជាក់ការភ្ជាប់។ ពិនិត្យក្នុង **Websites** និង **Dashboard** ថា Domain connected បង្ហាញឈ្មោះថ្មី មិនមែន subdomain ចាស់។
+5. បើ domain ប្រើ Hostinger nameservers រួច វាគួរភ្ជាប់ដោយស្វ័យប្រវត្តិ។ បើប្រើ nameservers របស់ក្រុមហ៊ុនផ្សេង ត្រូវដាក់ DNS records តាមតម្លៃដែល hPanel បង្ហាញ **នៅកន្លែងដែលគ្រប់គ្រង DNS នោះ**។ DNS អាចចំណាយពេលរហូតដល់ 24 ម៉ោងក្នុងការផ្សព្វផ្សាយ។ កុំទាយ IP ឬលុប DNS records ផ្សេងដែលមិនពាក់ព័ន្ធ។
+6. ក្នុង **File Manager** របស់ website ថ្មី ពិនិត្យ `.env` ថា `APP_URL=https://example.com`។ បើ `DB_DATABASE` ជា absolute path ដែលមានឈ្មោះ domain ចាស់ ត្រូវកែទៅ path ថ្មី។ រក្សា `APP_KEY`, SQLite database និង uploaded files ដដែល។
+7. កែ URL ចាស់ទៅ `https://example.com/` ក្នុង `Frontend/index.html`, `Frontend/public/robots.txt`, `Frontend/public/sitemap.xml` និង `VITE_SITE_URL` បើបានកំណត់។ រត់ `npm --prefix Frontend run build`, បន្ទាប់មកចម្លងខ្លឹមសារ `Frontend/dist/` ទៅ `public_html/sothea-portfolio-hostinger/public/` របស់ website ថ្មី។ កុំលុប `index.php` ឬ `.htaccess`។ ចុច **Deploy** បើកែតាម Hostinger Editor។
+8. សាកល្បង `https://example.com/`, `/projects`, `/api/v1/projects`, `/login`, `/robots.txt` និង `/sitemap.xml`។ ពិនិត្យ HTTPS និង canonical URL លើទំព័រមេ។ Login admin ម្តងទៀតលើ domain ថ្មី។ បើ domain ចាស់ត្រូវការបញ្ជូនទៅថ្មី ត្រូវកំណត់ redirect ដោយឡែកក្រោយ website ថ្មីដំណើរការ។
+
+បើចង់ **រក្សា Portfolio នៅ subdomain បច្ចុប្បន្ន** ហើយប្រើ domain ថ្មីសម្រាប់ website ផ្សេង សូមប្រើ **Websites → Add website/Create site** ជំនួស **Change domain**។ ជ្រើស PHP/HTML ឬប្រភេទ website ដែលត្រូវការ រួចភ្ជាប់ domain ថ្មីទៅ site នោះ។
+
 ## ពេល update ឬប្តូរ domain
 
 - ដើម្បីភ្ជាប់ domain បច្ចុប្បន្ន ក្នុង Hostinger Dashboard របស់ PHP/HTML website ចុច **Connect** នៅជួរ Domain, យល់ព្រមការជូនដំណឹងថា database URL ត្រូវពិនិត្យដោយខ្លួនឯង, វាយអាសយដ្ឋានពេញ `sotheajr.portfolio.ictcenter.blog`, ជ្រើសលទ្ធផល **Free subdomain**, ហើយចុច **Next**។ ពិនិត្យក្នុង Websites និង Dashboard ថា **Domain connected** បង្ហាញឈ្មោះពេញនេះ។ កុំជ្រើស root `ictcenter.blog` ដែលមាន website ផ្សេងស្រាប់។
@@ -154,6 +169,8 @@ php artisan portfolio:create-admin sotheachhum2@gmail.com
 
 ## ឯកសារយោង
 
+- [Hostinger: ប្តូរ domain របស់ website](https://www.hostinger.com/support/6807580-connecting-a-different-domain-to-your-existing-website-at-hostinger/)
+- [Hostinger: បន្ថែម website និងភ្ជាប់ domain](https://www.hostinger.com/support/1583214-how-to-add-a-website-in-hostinger/)
 - [Hostinger: File Manager Terminal](https://www.hostinger.com/support/how-to-use-the-terminal-in-hostinger-file-manager/)
 - [Hostinger: Upload និង extract ZIP](https://www.hostinger.com/support/1869114-how-to-upload-backups-with-file-manager-in-hostinger/)
 - [Hostinger: PHP Configuration](https://www.hostinger.com/support/1575755-how-to-change-the-php-version-of-your-hostinger-hosting-plan/)
