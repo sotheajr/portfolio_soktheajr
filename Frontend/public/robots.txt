@@ -1,7 +1,7 @@
 # robots.txt for Sothea Chhum Portfolio
-# https://popular-deeppink-jellyfish-63.hostingersite.com
+# https://sotheajr.portfolio.ictcenter.blog
 
 User-agent: *
 Allow: /
 
-Sitemap: https://popular-deeppink-jellyfish-63.hostingersite.com/sitemap.xml
+Sitemap: https://sotheajr.portfolio.ictcenter.blog/sitemap.xml

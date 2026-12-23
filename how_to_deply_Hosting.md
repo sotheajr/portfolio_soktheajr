@@ -6,20 +6,20 @@
 
 | ផ្នែក | ទីតាំង |
 | --- | --- |
-| Website | https://popular-deeppink-jellyfish-63.hostingersite.com/ |
-| Admin login | https://popular-deeppink-jellyfish-63.hostingersite.com/login |
-| Admin dashboard | https://popular-deeppink-jellyfish-63.hostingersite.com/admin/dashboard |
-| API | `https://popular-deeppink-jellyfish-63.hostingersite.com/api/v1` |
-| Hostinger site type | PHP/HTML លើ temporary domain |
+| Website | https://sotheajr.portfolio.ictcenter.blog/ |
+| Admin login | https://sotheajr.portfolio.ictcenter.blog/login |
+| Admin dashboard | https://sotheajr.portfolio.ictcenter.blog/admin/dashboard |
+| API | `https://sotheajr.portfolio.ictcenter.blog/api/v1` |
+| Hostinger site type | PHP/HTML លើ subdomain របស់ ictcenter.blog |
 | Database | SQLite ក្នុង `database/database.sqlite` របស់ Laravel |
 | Admin email | `sotheachhum2@gmail.com` |
 
-Admin dashboard ត្រូវបានពិនិត្យថាបើកបាន។ Database ដែលដាក់ដំបូងមាន **demo portfolio data** ពី seeders; វាមិនមែនជាទិន្នន័យ PostgreSQL ដើមទាំងអស់ទេ។ កែខ្លឹមសារពិតតាម Admin Dashboard។
+Subdomain `sotheajr.portfolio.ictcenter.blog` ត្រូវបានភ្ជាប់ទៅ PHP/HTML website នេះ។ បានពិនិត្យថា HTTPS homepage, `/api/v1/projects`, `/login`, `robots.txt`, `sitemap.xml` និង canonical URL ដំណើរការលើអាសយដ្ឋានថ្មី។ Root domain `ictcenter.blog` នៅបង្ហាញ ICT Professional Training Center ដដែល។ Admin dashboard ធ្លាប់បានពិនិត្យថាបើកបានមុនប្តូរ domain; ក្រោយប្តូរត្រូវ login ម្តងទៀតលើ domain ថ្មី។ Database ដែលដាក់ដំបូងមាន **demo portfolio data** ពី seeders; វាមិនមែនជាទិន្នន័យ PostgreSQL ដើមទាំងអស់ទេ។ កែខ្លឹមសារពិតតាម Admin Dashboard។
 
 ## រចនាសម្ព័ន្ធនៅ Hostinger
 
 ```text
-domains/popular-deeppink-jellyfish-63.hostingersite.com/
+domains/sotheajr.portfolio.ictcenter.blog/
 ├── public_html/
 │   ├── .htaccess                         # បញ្ជូន URL ទៅ Laravel public/
 │   └── sothea-portfolio-hostinger/
@@ -90,7 +90,7 @@ Hostinger File Manager មាន Terminal នៅក្នុង browser។ វ�
 APP_NAME="Sothea Portfolio"
 APP_ENV=production
 APP_DEBUG=false
-APP_URL=https://popular-deeppink-jellyfish-63.hostingersite.com
+APP_URL=https://sotheajr.portfolio.ictcenter.blog
 DB_CONNECTION=sqlite
 SESSION_DRIVER=database
 CACHE_STORE=database
@@ -134,6 +134,8 @@ php artisan portfolio:create-admin sotheachhum2@gmail.com
 
 ## ពេល update ឬប្តូរ domain
 
+- ដើម្បីភ្ជាប់ domain បច្ចុប្បន្ន ក្នុង Hostinger Dashboard របស់ PHP/HTML website ចុច **Connect** នៅជួរ Domain, យល់ព្រមការជូនដំណឹងថា database URL ត្រូវពិនិត្យដោយខ្លួនឯង, វាយអាសយដ្ឋានពេញ `sotheajr.portfolio.ictcenter.blog`, ជ្រើសលទ្ធផល **Free subdomain**, ហើយចុច **Next**។ ពិនិត្យក្នុង Websites និង Dashboard ថា **Domain connected** បង្ហាញឈ្មោះពេញនេះ។ កុំជ្រើស root `ictcenter.blog` ដែលមាន website ផ្សេងស្រាប់។
+- ក្រោយការភ្ជាប់ ពិនិត្យ `APP_URL` ក្នុង server `.env` និង `DB_DATABASE` បើកំណត់ជា absolute path។ កែតែ setting ដែលនៅចង្អុលទៅ domain ឬ path ចាស់។ កុំបង្កើត `APP_KEY` ឬ seed database ឡើងវិញសម្រាប់ site ដែលមានទិន្នន័យហើយ។
 - Build Frontend ឡើងវិញរាល់ពេលកែ React/Vite; ចម្លង `dist/` ថ្មីទៅ Laravel `public/`។
 - Upload PHP source ដែលបានកែ ហើយរត់ migration ថ្មីបើមាន។ រក្សា `.env`, SQLite database និង uploaded files ដដែល។
 - បើប្តូរទៅ domain ផ្ទាល់ខ្លួន កែ `APP_URL` ក្នុង server `.env` និង URL ក្នុង `Frontend/index.html`, `Frontend/public/robots.txt`, `Frontend/public/sitemap.xml`។ `Frontend/src/App.jsx` និង `Seo.jsx` ប្រើ `VITE_SITE_URL` ឬ browser origin។ បន្ទាប់មក build និង deploy frontend ម្តងទៀត។
